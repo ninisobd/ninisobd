@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NINI SO — Little Things That Make You Smile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<div class="topbar" id="topbarText">🚚 ঢাকার ভেতরে ডেলিভারি চার্জ <b>৳80</b> &nbsp;|&nbsp; ঢাকার বাইরে <b>৳130</b> &nbsp;|&nbsp; ক্যাশ অন ডেলিভারি সুবিধা আছে ✅</div>
+
+<header>
+  <div class="nav-wrap">
+    <a href="#main" class="logo">
+      <div class="mark">🐱</div>
+      <div>
+        <div class="word" id="storeNameTxt">NINI SO</div>
+        <div class="tag" id="storeTaglineTxt">Little Things That Make You Smile</div>
+      </div>
+    </a>
+    <nav class="main-nav">
+      <a href="#shop">শপ</a>
+      <a href="#categories">ক্যাটাগরি</a>
+      <a href="#promo">অফার</a>
+      <a href="#about">আমাদের কথা</a>
+      <a href="#contact">যোগাযোগ</a>
+      <a href="admin.html" style="opacity:.55;">🔒 অ্যাডমিন</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="searchBtn" aria-label="সার্চ করুন">🔍</button>
+      <button class="icon-btn" id="wishBtn" aria-label="পছন্দের তালিকা">🤍<span class="badge" id="wishBadge" style="display:none;">0</span></button>
+      <button class="icon-btn" id="cartBtn" aria-label="কার্ট দেখুন">🛍️<span class="badge" id="cartBadge" style="display:none;">0</span></button>
+      <button class="icon-btn ham" id="hamBtn" aria-label="মেনু খুলুন">☰</button>
+    </div>
+  </div>
+</header>
+
+<div class="search-panel" id="searchPanel">
+  <div class="search-box">
+    <span style="font-size:20px;">🔍</span>
+    <input type="text" id="searchInput" placeholder="প্রোডাক্ট খুঁজুন... যেমন: কিটি কিচেইন, পেন্সিল কেস" autocomplete="off">
+    <button class="icon-btn" id="closeSearch" aria-label="বন্ধ করুন">✕</button>
+  </div>
+  <div class="search-results" id="searchResults"></div>
+</div>
+
+<div class="overlay" id="mobileOverlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <button class="icon-btn" id="closeMobile" style="margin-bottom:20px;">✕</button>
+  <a href="#shop">শপ</a>
+  <a href="#categories">ক্যাটাগরি</a>
+  <a href="#promo">অফার</a>
+  <a href="#about">আমাদের কথা</a>
+  <a href="#contact">যোগাযোগ</a>
+  <a href="admin.html">🔒 অ্যাডমিন প্যানেল</a>
+</div>
+
+<main id="main">
+  <section class="hero">
+    <div class="shelf">
+      <span class="shelf-deco d1">🌸</span>
+      <span class="shelf-deco d2">✨</span>
+      <span class="shelf-deco d3">🎀</span>
+      <div class="hero-content">
+        <span class="hero-eyebrow">🐾 Cute | Useful | Viral Products</span>
+        <h1>ছোট্ট জিনিস, <span>বড় হাসি</span> — তোমার ডেস্কে এক চিলতে আনন্দ</h1>
+        <p class="sub">কিউট কিচেইন, পেন্সিল কেস, মিনি ফ্যান থেকে ডেস্ক অর্গানাইজার — পুরো বাংলাদেশে হোম ডেলিভারি, ক্যাশ অন ডেলিভারি সুবিধাসহ।</p>
+        <div class="hero-ctas">
+          <a href="#shop" class="btn btn-primary">🛍️ শপিং শুরু করো</a>
+          <a href="#promo" class="btn btn-ghost">🎉 চলমান অফার দেখো</a>
+        </div>
+      </div>
+      <div class="shelf-line"></div>
+      <div class="shelf-products">
+        <div class="shelf-item">🐱</div>
+        <div class="shelf-item">🧸</div>
+        <div class="shelf-item">✏️</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="sec-head"><div><span class="eyebrow">এক্সপ্লোর করো</span><h2>ক্যাটাগরি অনুযায়ী দেখো</h2></div></div>
+    <div class="cat-strip" id="catStrip"></div>
+  </section>
+
+  <section class="section" id="shop">
+    <div class="sec-head">
+      <div><span class="eyebrow">আমাদের কালেকশন</span><h2 id="gridTitle">সব প্রোডাক্ট</h2></div>
+      <a href="#" class="see-all" id="resetFilter">সব দেখাও ✕</a>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </section>
+
+  <section class="section" id="promo" style="padding-top:0;">
+    <div class="promo-card">
+      <span class="deco">🎁</span>
+      <div class="promo-text">
+        <span class="eyebrow">লিমিটেড টাইম</span>
+        <h3>৫টা কিনলে ১টা ফ্রি! 🐾 কিটি কিচেইন বান্ডেল</h3>
+        <p>তোমার ব্যাগ, পার্স আর চাবির রিং সাজাও কিউট কিটি কিচেইন দিয়ে — স্টক ফুরিয়ে যাওয়ার আগেই অর্ডার করো!</p>
+      </div>
+      <a href="#shop" class="promo-btn">অফারটি দেখো</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="trust">
+      <div class="trust-item"><div class="ic">🚚</div><div class="t">ফাস্ট ডেলিভারি</div><div class="d">সারা বাংলাদেশে হোম ডেলিভারি</div></div>
+      <div class="trust-item"><div class="ic">💵</div><div class="t">ক্যাশ অন ডেলিভারি</div><div class="d">পণ্য হাতে পেয়ে টাকা দিন</div></div>
+      <div class="trust-item"><div class="ic">✅</div><div class="t">টেস্টেড কোয়ালিটি</div><div class="d">যাচাই করা মানসম্পন্ন পণ্য</div></div>
+      <div class="trust-item"><div class="ic">💬</div><div class="t">সরাসরি সাপোর্ট</div><div class="d">ফোন ও মেসেঞ্জারে সাহায্য</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="sec-head"><div><span class="eyebrow">আমাদের কথা</span><h2>NINI SO কেন বেছে নিবে?</h2></div></div>
+    <div class="trust" style="grid-template-columns:repeat(3,1fr);">
+      <div class="trust-item"><div class="ic">🌸</div><div class="t">কিউট ও সুন্দর ডিজাইন</div><div class="d">প্রতিটা পণ্য বাছাই করা হয় অ্যাস্থেটিক লুক দেখে</div></div>
+      <div class="trust-item"><div class="ic">💰</div><div class="t">সৎ দামে ইম্পোর্টেড পণ্য</div><div class="d">কোয়ালিটির সাথে কম্প্রোমাইজ নয়</div></div>
+      <div class="trust-item"><div class="ic">🎓</div><div class="t">স্টুডেন্টদের জন্য</div><div class="d">স্কুল-কলেজ পড়ুয়াদের পছন্দে তৈরি কালেকশন</div></div>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="foot-wrap">
+    <div>
+      <div class="foot-logo"><div class="mark">🐱</div><div class="word" id="footStoreName">NINI SO</div></div>
+      <p class="tagline">Little Things That Make You Smile 🌸 কিউট, দরকারি আর ভাইরাল প্রোডাক্টের কালেকশন — পুরো বাংলাদেশে ডেলিভারি সহ।</p>
+      <div class="foot-social">
+        <a href="#" id="footFb" target="_blank" rel="noopener" aria-label="Facebook">📘</a>
+        <a href="#" id="footIg" target="_blank" rel="noopener" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="TikTok">🎵</a>
+      </div>
+    </div>
+    <div>
+      <h4>শপ</h4>
+      <ul><li><a href="#shop">সব প্রোডাক্ট</a></li><li><a href="#categories">ক্যাটাগরি</a></li><li><a href="#promo">অফার ও ডিল</a></li></ul>
+    </div>
+    <div>
+      <h4>হেল্প</h4>
+      <ul><li><a href="#">ডেলিভারি তথ্য</a></li><li><a href="#">রিটার্ন পলিসি</a></li><li><a href="#">অর্ডার ট্র্যাক করুন</a></li></ul>
+    </div>
+    <div>
+      <h4>যোগাযোগ</h4>
+      <ul id="footContactList">
+        <li>📍 1 Link Road, Dhaka, Bangladesh, 1217</li>
+        <li>📞 +880 1825-874170</li>
+        <li>✉️ ninisobd@gmail.com</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot-bottom">© 2026 NINI SO. সকল অধিকার সংরক্ষিত। Made with 💗 in Bangladesh.</div>
+</footer>
+
+<a class="float-chat" id="floatChat" href="#" target="_blank" rel="noopener" aria-label="মেসেঞ্জারে যোগাযোগ করুন">💬</a>
+
+<div class="toast" id="toast"></div>
+
+<div class="overlay" id="cartOverlay"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head"><h3>🛍️ তোমার কার্ট</h3><button class="close-btn" id="closeCart">✕</button></div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot" style="display:none;">
+    <div class="sum-row"><span>সাবটোটাল</span><span id="sumSubtotal">৳0</span></div>
+    <div class="sum-row"><span>ডেলিভারি চার্জ</span><span id="sumDelivery">এলাকা সিলেক্ট করুন</span></div>
+    <div class="sum-row total"><span>সর্বমোট</span><span id="sumTotal">৳0</span></div>
+    <button class="checkout-btn" id="checkoutBtn">চেকআউট করো 🐾</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="productModalOverlay"><div class="modal" id="productModal"></div></div>
+<div class="modal-overlay" id="checkoutModalOverlay"><div class="modal" id="checkoutModal"></div></div>
+
+<script src="db.js"></script>
+<script>
+let cart = {};
+let wishlist = new Set();
+let activeCategory = 'all';
+let selectedDeliveryFee = null;
+let checkoutPayMethod = 'cod';
+
+function money(n){ return '৳' + Number(n).toLocaleString('en-US'); }
+function showToast(msg, isError){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.toggle('error', !!isError);
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+
+function applySettingsToPage(){
+  const s = getSettings();
+  document.getElementById('storeNameTxt').textContent = s.storeName;
+  document.getElementById('storeTaglineTxt').textContent = s.tagline;
+  document.getElementById('footStoreName').textContent = s.storeName;
+  document.getElementById('footFb').href = s.facebook || '#';
+  document.getElementById('footIg').href = s.instagram || '#';
+  document.getElementById('floatChat').href = s.facebook || '#';
+  document.getElementById('footContactList').innerHTML = `
+    <li>📍 ${s.address}</li><li>📞 ${s.phone}</li><li>✉️ ${s.email}</li>`;
+  document.getElementById('topbarText').innerHTML =
+    `🚚 ঢাকার ভেতরে ডেলিভারি চার্জ <b>৳${s.dhakaDeliveryFee}</b> &nbsp;|&nbsp; ঢাকার বাইরে <b>৳${s.outsideDeliveryFee}</b> &nbsp;|&nbsp; ক্যাশ অন ডেলিভারি সুবিধা আছে ✅`;
+}
+
+function categoryName(catId){
+  const c = DEFAULT_CATEGORIES.find(c=>c.id===catId);
+  return c ? c.name : catId;
+}
+
+function renderCategories(){
+  const strip = document.getElementById('catStrip');
+  const all = [{id:'all', name:'সবগুলো', ic:'✨'}, ...DEFAULT_CATEGORIES];
+  strip.innerHTML = all.map(c => `
+    <div class="cat-chip ${c.id===activeCategory?'active':''}" data-cat="${c.id}" tabindex="0" role="button">
+      <div class="ic">${c.ic}</div><div class="name">${c.name}</div>
+    </div>`).join('');
+  strip.querySelectorAll('.cat-chip').forEach(el=>{
+    el.addEventListener('click', ()=>{
+      activeCategory = el.dataset.cat;
+      renderCategories();
+      renderGrid();
+      document.getElementById('shop').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+}
+
+function productCardHtml(p){
+  const outOfStock = (p.stock||0) <= 0;
+  const lowStock = !outOfStock && p.stock <= 5;
+  return `
+    <div class="card" data-id="${p.id}">
+      <div class="imgwrap" data-open="${p.id}">
+        ${outOfStock ? `<span class="tag out">স্টক নেই</span>` : (p.tag ? `<span class="tag ${p.tag}">${p.tagLabel}</span>` : '')}
+        <button class="wishlist-btn ${wishlist.has(p.id)?'active':''}" data-wish="${p.id}" aria-label="পছন্দের তালিকায় যুক্ত করো">${wishlist.has(p.id)?'❤️':'🤍'}</button>
+        <span style="font-size:64px;">${p.emoji}</span>
+      </div>
+      <div class="card-body">
+        <span class="card-cat">${categoryName(p.cat)}</span>
+        <div class="card-title" data-open="${p.id}">${p.name}</div>
+        <div class="card-price">
+          <span class="price-now">${money(p.price)}</span>
+          ${p.oldPrice ? `<span class="price-old">${money(p.oldPrice)}</span>` : ''}
+        </div>
+        ${lowStock ? `<span class="stock-note low">⚠️ আর মাত্র ${p.stock}টি বাকি</span>` : ''}
+        <div class="card-foot">
+          <button class="add-btn" data-add="${p.id}" ${outOfStock?'disabled':''}>${outOfStock?'স্টক নেই':'🛒 কার্টে যুক্ত করো'}</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function renderGrid(){
+  const grid = document.getElementById('productGrid');
+  const title = document.getElementById('gridTitle');
+  const products = getProducts().filter(p=>p.active!==false);
+  const list = activeCategory==='all' ? products : products.filter(p=>p.cat===activeCategory);
+  title.textContent = activeCategory==='all' ? 'সব প্রোডাক্ট' : categoryName(activeCategory);
+
+  if(list.length===0){
+    grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px; color:#a98;">এই ক্যাটাগরিতে কোনো প্রোডাক্ট নেই।</div>`;
+    return;
+  }
+  grid.innerHTML = list.map(productCardHtml).join('');
+  bindGridEvents(grid);
+}
+function bindGridEvents(grid){
+  grid.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click', ()=>openProductModal(el.dataset.open)));
+  grid.querySelectorAll('[data-wish]').forEach(el=>el.addEventListener('click', (e)=>{ e.stopPropagation(); toggleWishlist(el.dataset.wish); }));
+  grid.querySelectorAll('[data-add]').forEach(el=>el.addEventListener('click', (e)=>{
+    e.stopPropagation();
+    addToCart(el.dataset.add);
+    if(!el.disabled){
+      el.textContent = '✓ যুক্ত হয়েছে';
+      el.classList.add('added');
+      setTimeout(()=>{ el.textContent='🛒 কার্টে যুক্ত করো'; el.classList.remove('added'); }, 1300);
+    }
+  }));
+}
+
+document.getElementById('resetFilter').addEventListener('click', (e)=>{
+  e.preventDefault();
+  activeCategory = 'all';
+  renderCategories();
+  renderGrid();
+});
+
+function toggleWishlist(id){
+  if(wishlist.has(id)){ wishlist.delete(id); showToast('পছন্দের তালিকা থেকে বাদ দেওয়া হয়েছে'); }
+  else { wishlist.add(id); showToast('পছন্দের তালিকায় যুক্ত হয়েছে 💗'); }
+  updateWishBadge();
+  renderGrid();
+}
+function updateWishBadge(){
+  const b = document.getElementById('wishBadge');
+  if(wishlist.size>0){ b.style.display='flex'; b.textContent = wishlist.size; }
+  else { b.style.display='none'; }
+}
+
+function addToCart(id, qty=1){
+  const p = getProduct(id);
+  if(!p || (p.stock||0)<=0){ showToast('এই প্রোডাক্টটি স্টকে নেই', true); return; }
+  const currentInCart = cart[id]||0;
+  if(currentInCart + qty > p.stock){ showToast(`স্টকে আছে মাত্র ${p.stock}টি`, true); return; }
+  cart[id] = currentInCart + qty;
+  updateCartBadge();
+  renderCartDrawer();
+  showToast('কার্টে যুক্ত হয়েছে 🛍️');
+}
+function changeQty(id, delta){
+  if(!cart[id]) return;
+  const p = getProduct(id);
+  const next = cart[id] + delta;
+  if(p && next > p.stock){ showToast(`স্টকে আছে মাত্র ${p.stock}টি`, true); return; }
+  cart[id] = next;
+  if(cart[id]<=0) delete cart[id];
+  updateCartBadge();
+  renderCartDrawer();
+}
+function removeFromCart(id){ delete cart[id]; updateCartBadge(); renderCartDrawer(); }
+function cartCount(){ return Object.values(cart).reduce((a,b)=>a+b,0); }
+function cartSubtotal(){
+  return Object.entries(cart).reduce((sum,[id,qty])=>{ const p=getProduct(id); return sum + (p?p.price*qty:0); },0);
+}
+function updateCartBadge(){
+  const b = document.getElementById('cartBadge');
+  const c = cartCount();
+  if(c>0){ b.style.display='flex'; b.textContent=c; } else { b.style.display='none'; }
+}
+
+function renderCartDrawer(){
+  const body = document.getElementById('cartBody');
+  const foot = document.getElementById('cartFoot');
+  const ids = Object.keys(cart);
+  if(ids.length===0){
+    body.innerHTML = `<div class="cart-empty"><div class="ic">🛍️</div><div>তোমার কার্ট খালি!<br>কিউট কিছু যুক্ত করো 🐾</div></div>`;
+    foot.style.display='none';
+    return;
+  }
+  foot.style.display='block';
+  body.innerHTML = ids.map(id=>{
+    const p = getProduct(id); const qty = cart[id];
+    return `
+      <div class="cart-row">
+        <div class="cart-thumb">${p.emoji}</div>
+        <div class="cart-info">
+          <div class="nm">${p.name}</div>
+          <div class="pr">${money(p.price)}</div>
+          <div class="qty-row">
+            <button class="qty-btn" data-dec="${id}">−</button>
+            <span class="qty-num">${qty}</span>
+            <button class="qty-btn" data-inc="${id}">+</button>
+            <span class="remove-x" data-rm="${id}">🗑️ বাদ দাও</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  body.querySelectorAll('[data-inc]').forEach(el=>el.addEventListener('click', ()=>changeQty(el.dataset.inc,1)));
+  body.querySelectorAll('[data-dec]').forEach(el=>el.addEventListener('click', ()=>changeQty(el.dataset.dec,-1)));
+  body.querySelectorAll('[data-rm]').forEach(el=>el.addEventListener('click', ()=>removeFromCart(el.dataset.rm)));
+
+  const subtotal = cartSubtotal();
+  document.getElementById('sumSubtotal').textContent = money(subtotal);
+  const deliveryEl = document.getElementById('sumDelivery');
+  const totalEl = document.getElementById('sumTotal');
+  if(selectedDeliveryFee===null){ deliveryEl.textContent='চেকআউটে সিলেক্ট করুন'; totalEl.textContent=money(subtotal); }
+  else { deliveryEl.textContent=money(selectedDeliveryFee); totalEl.textContent=money(subtotal+selectedDeliveryFee); }
+}
+
+const cartDrawer = document.getElementById('cartDrawer');
+const cartOverlay = document.getElementById('cartOverlay');
+function openCart(){ cartDrawer.classList.add('show'); cartOverlay.classList.add('show'); }
+function closeCart(){ cartDrawer.classList.remove('show'); cartOverlay.classList.remove('show'); }
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('closeCart').addEventListener('click', closeCart);
+cartOverlay.addEventListener('click', closeCart);
+
+const productModalOverlay = document.getElementById('productModalOverlay');
+function openProductModal(id){
+  const p = getProduct(id);
+  const outOfStock = (p.stock||0) <= 0;
+  const modal = document.getElementById('productModal');
+  modal.innerHTML = `
+    <div class="modal-head"><h3>প্রোডাক্ট ডিটেইল</h3><button class="close-btn" id="closeProductModal">✕</button></div>
+    <div class="modal-body">
+      <div style="aspect-ratio:1/1; max-width:260px; margin:0 auto 20px; background:linear-gradient(135deg,#FFE9F0,#F4E3FF); border-radius:20px; display:flex; align-items:center; justify-content:center; font-size:110px; position:relative;">
+        ${outOfStock ? `<span class="tag out" style="font-size:12px;">স্টক নেই</span>` : (p.tag ? `<span class="tag ${p.tag}" style="font-size:12px;">${p.tagLabel}</span>` : '')}
+        ${p.emoji}
+      </div>
+      <span class="card-cat">${categoryName(p.cat)}</span>
+      <h3 style="font-size:21px; margin:6px 0 10px;">${p.name}</h3>
+      <div class="card-price" style="margin-bottom:14px;">
+        <span class="price-now" style="font-size:22px;">${money(p.price)}</span>
+        ${p.oldPrice ? `<span class="price-old">${money(p.oldPrice)}</span>` : ''}
+      </div>
+      <p style="font-size:14.5px; line-height:1.7; color:#5a3a4a; margin-bottom:22px;">${p.desc}</p>
+      <div style="display:flex; gap:10px;">
+        <button class="add-btn" id="modalAddBtn" style="padding:14px;" ${outOfStock?'disabled':''}>${outOfStock?'স্টক নেই':'🛒 কার্টে যুক্ত করো'}</button>
+        <button class="icon-btn" id="modalWishBtn" style="width:48px;height:48px; font-size:20px;">${wishlist.has(p.id)?'❤️':'🤍'}</button>
+      </div>
+    </div>`;
+  document.getElementById('closeProductModal').addEventListener('click', closeProductModal);
+  if(!outOfStock){
+    document.getElementById('modalAddBtn').addEventListener('click', ()=>{ addToCart(p.id); closeProductModal(); });
+  }
+  document.getElementById('modalWishBtn').addEventListener('click', ()=>{
+    toggleWishlist(p.id);
+    document.getElementById('modalWishBtn').textContent = wishlist.has(p.id)?'❤️':'🤍';
+  });
+  productModalOverlay.classList.add('show');
+}
+function closeProductModal(){ productModalOverlay.classList.remove('show'); }
+productModalOverlay.addEventListener('click', (e)=>{ if(e.target===productModalOverlay) closeProductModal(); });
+
+const checkoutModalOverlay = document.getElementById('checkoutModalOverlay');
+function openCheckout(){
+  if(cartCount()===0){ showToast('কার্টে কিছু যুক্ত করো প্রথমে 🛍️', true); return; }
+  closeCart();
+  renderCheckoutStep1();
+  checkoutModalOverlay.classList.add('show');
+}
+function closeCheckout(){ checkoutModalOverlay.classList.remove('show'); }
+checkoutModalOverlay.addEventListener('click', (e)=>{ if(e.target===checkoutModalOverlay) closeCheckout(); });
+document.getElementById('checkoutBtn').addEventListener('click', openCheckout);
+
+function renderCheckoutStep1(){
+  const s = getSettings();
+  const modal = document.getElementById('checkoutModal');
+  const subtotal = cartSubtotal();
+  modal.innerHTML = `
+    <div class="modal-head"><h3>📦 ডেলিভারি তথ্য</h3><button class="close-btn" id="closeCheckoutModal">✕</button></div>
+    <div class="modal-body">
+      <div class="form-group"><label>পুরো নাম</label><input type="text" id="custName" placeholder="যেমন: ফারিহা ইসলাম"></div>
+      <div class="form-group"><label>মোবাইল নম্বর</label><input type="tel" id="custPhone" placeholder="01XXXXXXXXX"></div>
+      <div class="form-group"><label>সম্পূর্ণ ঠিকানা</label><textarea id="custAddress" rows="2" placeholder="বাড়ি/রোড/এলাকা, থানা, জেলা"></textarea></div>
+      <div class="form-group">
+        <label>ডেলিভারি এলাকা</label>
+        <select id="deliveryArea">
+          <option value="">এলাকা সিলেক্ট করুন</option>
+          <option value="${s.dhakaDeliveryFee}">ঢাকার ভেতরে (৳${s.dhakaDeliveryFee})</option>
+          <option value="${s.outsideDeliveryFee}">ঢাকার বাইরে (৳${s.outsideDeliveryFee})</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>পেমেন্ট পদ্ধতি</label>
+        <div class="pay-options">
+          <label class="pay-opt selected" id="payCod"><input type="radio" name="pay" value="cod" checked><span class="ic">💵</span><span><span class="label">ক্যাশ অন ডেলিভারি</span><br><span class="desc">পণ্য হাতে পেয়ে টাকা দিন</span></span></label>
+          <label class="pay-opt" id="payBkash"><input type="radio" name="pay" value="bkash"><span class="ic">📱</span><span><span class="label">বিকাশ / নগদ অ্যাডভান্স</span><br><span class="desc">অর্ডার কনফার্মের পর নম্বর পাবেন</span></span></label>
+        </div>
+      </div>
+      <div class="form-group"><label>অর্ডার নোট (ঐচ্ছিক)</label><textarea id="custNote" rows="2" placeholder="বিশেষ কোনো নির্দেশনা থাকলে লিখুন"></textarea></div>
+      <div style="background:var(--white); border-radius:14px; padding:16px; margin:18px 0;">
+        <div class="sum-row"><span>সাবটোটাল (${cartCount()} আইটেম)</span><span>${money(subtotal)}</span></div>
+        <div class="sum-row"><span>ডেলিভারি চার্জ</span><span id="step1Delivery">—</span></div>
+        <div class="sum-row total"><span>সর্বমোট</span><span id="step1Total">${money(subtotal)}</span></div>
+      </div>
+      <button class="checkout-btn" id="placeOrderBtn">✅ অর্ডার কনফার্ম করো</button>
+    </div>`;
+  document.getElementById('closeCheckoutModal').addEventListener('click', closeCheckout);
+
+  const areaSel = document.getElementById('deliveryArea');
+  areaSel.addEventListener('change', ()=>{
+    const fee = areaSel.value ? parseInt(areaSel.value) : null;
+    selectedDeliveryFee = fee;
+    document.getElementById('step1Delivery').textContent = fee ? money(fee) : '—';
+    document.getElementById('step1Total').textContent = money(subtotal + (fee||0));
+  });
+  document.querySelectorAll('input[name="pay"]').forEach(r=>{
+    r.addEventListener('change', ()=>{
+      checkoutPayMethod = r.value;
+      document.getElementById('payCod').classList.toggle('selected', r.value==='cod');
+      document.getElementById('payBkash').classList.toggle('selected', r.value==='bkash');
+    });
+  });
+  document.getElementById('placeOrderBtn').addEventListener('click', ()=>{
+    const name = document.getElementById('custName').value.trim();
+    const phone = document.getElementById('custPhone').value.trim();
+    const address = document.getElementById('custAddress').value.trim();
+    const note = document.getElementById('custNote').value.trim();
+    const area = areaSel.value;
+    if(!name || !phone || !address || !area){ showToast('সব তথ্য পূরণ করো প্লিজ 🙏', true); return; }
+    if(!/^01[0-9]{9}$/.test(phone)){ showToast('সঠিক মোবাইল নম্বর দাও (01XXXXXXXXX)', true); return; }
+
+    for(const [id,qty] of Object.entries(cart)){
+      const p = getProduct(id);
+      if(!p || qty > p.stock){ showToast(`"${p?p.name:id}" এর স্টক পরিবর্তন হয়েছে, কার্ট চেক করো`, true); renderCartDrawer(); return; }
+    }
+    placeOrder({name, phone, address, note, fee: parseInt(area), pay: checkoutPayMethod});
+  });
+}
+
+function placeOrder(info){
+  const orderId = generateOrderId();
+  const subtotal = cartSubtotal();
+  const total = subtotal + info.fee;
+  const items = Object.entries(cart).map(([id,qty])=>{
+    const p = getProduct(id);
+    return {productId:id, name:p.name, sku:p.sku||'', qty, price:p.price, lineTotal:p.price*qty};
+  });
+  const order = {
+    id: orderId,
+    createdAt: new Date().toISOString(),
+    source: 'website',
+    customer: {name: info.name, phone: info.phone, address: info.address},
+    items,
+    note: info.note||'',
+    deliveryFee: info.fee,
+    subtotal, total,
+    paymentMethod: info.pay,
+    status: 'pending',
+    courier: null,
+  };
+  addOrder(order);
+  upsertCustomerFromOrder(order);
+  items.forEach(it=>decrementStock(it.productId, it.qty));
+
+  const modal = document.getElementById('checkoutModal');
+  modal.innerHTML = `
+    <div class="modal-body">
+      <div class="order-success">
+        <div class="ic">🎉</div>
+        <h3>অর্ডার কনফার্ম হয়েছে!</h3>
+        <p>ধন্যবাদ, ${info.name}! তোমার অর্ডারটি আমরা পেয়েছি।</p>
+        <div class="order-id">${orderId}</div>
+        <p>মোট মূল্য: <b>${money(total)}</b> (${info.pay==='cod'?'ক্যাশ অন ডেলিভারি':'বিকাশ/নগদ অ্যাডভান্স'})</p>
+        <p style="margin-top:10px;">কনফার্মেশনের জন্য আমাদের টিম শীঘ্রই <b>${info.phone}</b> নম্বরে কল করবে।</p>
+        <button class="btn btn-primary" style="margin-top:24px;" id="doneOrderBtn">শপিং চালিয়ে যাও 🛍️</button>
+      </div>
+    </div>`;
+  document.getElementById('doneOrderBtn').addEventListener('click', closeCheckout);
+  cart = {}; selectedDeliveryFee = null;
+  updateCartBadge(); renderCartDrawer(); renderGrid();
+}
+
+const searchPanel = document.getElementById('searchPanel');
+const searchInput = document.getElementById('searchInput');
+document.getElementById('searchBtn').addEventListener('click', ()=>{ searchPanel.classList.add('show'); setTimeout(()=>searchInput.focus(),150); });
+document.getElementById('closeSearch').addEventListener('click', ()=>searchPanel.classList.remove('show'));
+searchInput.addEventListener('input', ()=>{
+  const q = searchInput.value.trim().toLowerCase();
+  const results = document.getElementById('searchResults');
+  if(!q){ results.innerHTML=''; return; }
+  const matches = getProducts().filter(p => p.active!==false && p.name.toLowerCase().includes(q));
+  if(matches.length===0){ results.innerHTML = `<div style="text-align:center; padding:20px; color:#a98;">কিছু পাওয়া যায়নি 🐾</div>`; return; }
+  results.innerHTML = matches.map(p=>`
+    <div class="search-result-item" data-go="${p.id}">
+      <div class="ic">${p.emoji}</div>
+      <div style="flex:1;"><div style="font-weight:600; font-size:14.5px;">${p.name}</div><div style="font-size:13px; color:var(--pink-deep); font-weight:700;">${money(p.price)}</div></div>
+    </div>`).join('');
+  results.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click', ()=>{ searchPanel.classList.remove('show'); openProductModal(el.dataset.go); }));
+});
+
+document.getElementById('wishBtn').addEventListener('click', ()=>{
+  if(wishlist.size===0){ showToast('পছন্দের তালিকা খালি 🤍'); return; }
+  activeCategory='all'; renderCategories();
+  const grid = document.getElementById('productGrid');
+  document.getElementById('gridTitle').textContent = 'পছন্দের তালিকা ❤️';
+  const list = getProducts().filter(p=>wishlist.has(p.id));
+  grid.innerHTML = list.map(productCardHtml).join('');
+  bindGridEvents(grid);
+  document.getElementById('shop').scrollIntoView({behavior:'smooth'});
+});
+
+const mobileMenu = document.getElementById('mobileMenu');
+const mobileOverlay = document.getElementById('mobileOverlay');
+document.getElementById('hamBtn').addEventListener('click', ()=>{ mobileMenu.classList.add('show'); mobileOverlay.classList.add('show'); });
+document.getElementById('closeMobile').addEventListener('click', ()=>{ mobileMenu.classList.remove('show'); mobileOverlay.classList.remove('show'); });
+mobileOverlay.addEventListener('click', ()=>{ mobileMenu.classList.remove('show'); mobileOverlay.classList.remove('show'); });
+mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click', ()=>{ mobileMenu.classList.remove('show'); mobileOverlay.classList.remove('show'); }));
+
+applySettingsToPage();
+renderCategories();
+renderGrid();
+updateCartBadge();
+updateWishBadge();
+renderCartDrawer();
+</script>
+</body>
+</html>

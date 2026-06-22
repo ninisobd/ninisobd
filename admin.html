@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>অ্যাডমিন প্যানেল — NINI SO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="admin.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body class="admin-body">
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div class="login-wrap" id="loginScreen">
+  <div class="login-card">
+    <div class="mark">🐱</div>
+    <h2>NINI SO অ্যাডমিন</h2>
+    <p>প্যানেলে ঢোকার জন্য পাসওয়ার্ড দিন</p>
+    <div class="form-group">
+      <label>পাসওয়ার্ড</label>
+      <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password">
+    </div>
+    <button class="btn btn-primary" id="loginBtn" style="width:100%; justify-content:center;">🔓 লগইন করো</button>
+    <div class="login-err" id="loginErr"></div>
+    <p style="font-size:11.5px; color:#cba; margin-top:18px;">ডিফল্ট পাসওয়ার্ড: <b>nini1234</b> (সেটিংস থেকে বদলে নিন)</p>
+  </div>
+</div>
+
+<!-- ============ ADMIN SHELL ============ -->
+<div class="admin-shell" id="adminShell" style="display:none;">
+  <div class="overlay" id="sidebarOverlay"></div>
+  <aside class="admin-sidebar" id="adminSidebar">
+    <div class="logo"><div class="mark">🐱</div><div class="word" id="sbStoreName">NINI SO</div></div>
+    <nav class="admin-nav" id="adminNavList">
+      <button data-tab="dashboard" class="active"><span class="ic">📊</span> ড্যাশবোর্ড</button>
+      <button data-tab="orders"><span class="ic">📦</span> অর্ডার</button>
+      <button data-tab="pos"><span class="ic">🧾</span> POS (ম্যানুয়াল অর্ডার)</button>
+      <button data-tab="products"><span class="ic">🛍️</span> প্রোডাক্ট</button>
+      <button data-tab="customers"><span class="ic">👥</span> কাস্টমার</button>
+      <button data-tab="courier"><span class="ic">🚚</span> কুরিয়ার সেটিংস</button>
+      <button data-tab="settings"><span class="ic">⚙️</span> স্টোর সেটিংস</button>
+    </nav>
+    <a class="back-site" href="index.html">⬅ ওয়েবসাইটে ফিরে যাও</a>
+    <button class="back-site" id="logoutBtn" style="background:none; border:none; cursor:pointer;">🚪 লগআউট</button>
+  </aside>
+
+  <button class="admin-ham" id="adminHamBtn" style="position:fixed; top:16px; left:16px; z-index:500;">☰</button>
+
+  <main class="admin-main">
+
+    <!-- ===== DASHBOARD TAB ===== -->
+    <div class="tab-content active" id="tab-dashboard">
+      <div class="admin-topbar">
+        <div><h1>ড্যাশবোর্ড 📊</h1><div class="sub">তোমার দোকানের সারসংক্ষেপ</div></div>
+      </div>
+      <div class="kpi-grid" id="kpiGrid"></div>
+      <div class="panel">
+        <div class="panel-head"><h3>📈 গত ৭ দিনের বিক্রি</h3></div>
+        <div id="salesChart" style="display:flex; align-items:flex-end; gap:10px; height:180px; padding:10px 4px;"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>🔥 টপ সেলিং প্রোডাক্ট</h3>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table" id="topProductsTable"><thead><tr><th>প্রোডাক্ট</th><th>বিক্রি (পিস)</th><th>আয়</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>🆕 সাম্প্রতিক অর্ডার</h3><button class="btn btn-sm btn-outline" data-goto="orders">সব অর্ডার দেখো</button></div>
+        <div class="table-wrap">
+          <table class="admin-table" id="recentOrdersTable"><thead><tr><th>অর্ডার আইডি</th><th>কাস্টমার</th><th>মোট</th><th>স্ট্যাটাস</th><th>তারিখ</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ORDERS TAB ===== -->
+    <div class="tab-content" id="tab-orders">
+      <div class="admin-topbar">
+        <div><h1>অর্ডার ম্যানেজমেন্ট 📦</h1><div class="sub">সব অর্ডার দেখো, স্ট্যাটাস বদলাও, কুরিয়ারে পাঠাও</div></div>
+        <button class="btn btn-sm export-btn" id="exportOrdersBtn">📥 এক্সেলে এক্সপোর্ট করো</button>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="filter-pills" id="orderStatusFilters"></div>
+          <div class="search-input-wrap"><span class="ic">🔍</span><input type="text" id="orderSearchInput" placeholder="নাম, ফোন বা অর্ডার আইডি খুঁজুন"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table" id="ordersTable">
+            <thead><tr><th>অর্ডার আইডি</th><th>কাস্টমার</th><th>ফোন</th><th>আইটেম</th><th>মোট</th><th>পেমেন্ট</th><th>স্ট্যাটাস</th><th>কুরিয়ার</th><th>তারিখ</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== POS TAB ===== -->
+    <div class="tab-content" id="tab-pos">
+      <div class="admin-topbar">
+        <div><h1>POS — ম্যানুয়াল অর্ডার 🧾</h1><div class="sub">দোকানে সরাসরি বিক্রি বা ফোন অর্ডার এন্ট্রি করো</div></div>
+      </div>
+      <div class="pos-layout">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>প্রোডাক্ট বাছাই করো</h3>
+            <div class="search-input-wrap"><span class="ic">🔍</span><input type="text" id="posSearchInput" placeholder="প্রোডাক্ট খুঁজুন"></div>
+          </div>
+          <div class="pos-products" id="posProducts"></div>
+        </div>
+        <div class="pos-cart">
+          <h4>🧾 কারেন্ট বিল</h4>
+          <div id="posCartBody"></div>
+          <div id="posCartFootWrap"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== PRODUCTS TAB ===== -->
+    <div class="tab-content" id="tab-products">
+      <div class="admin-topbar">
+        <div><h1>প্রোডাক্ট ম্যানেজমেন্ট 🛍️</h1><div class="sub">প্রোডাক্ট যুক্ত করো, দাম-স্টক আপডেট করো</div></div>
+        <button class="btn btn-primary btn-sm" id="addProductBtn">➕ নতুন প্রোডাক্ট</button>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="filter-pills" id="productCatFilters"></div>
+          <div class="search-input-wrap"><span class="ic">🔍</span><input type="text" id="productSearchInput" placeholder="প্রোডাক্ট খুঁজুন"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table" id="productsTable">
+            <thead><tr><th>প্রোডাক্ট</th><th>SKU</th><th>ক্যাটাগরি</th><th>ক্রয় মূল্য</th><th>বিক্রয় মূল্য</th><th>লাভ</th><th>স্টক</th><th>স্ট্যাটাস</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== CUSTOMERS TAB ===== -->
+    <div class="tab-content" id="tab-customers">
+      <div class="admin-topbar">
+        <div><h1>কাস্টমার লিস্ট 👥</h1><div class="sub">তোমার সব কাস্টমারের তথ্য</div></div>
+        <button class="btn btn-sm export-btn" id="exportCustomersBtn">📥 এক্সেলে এক্সপোর্ট করো</button>
+      </div>
+      <div class="panel">
+        <div class="panel-head">
+          <div class="search-input-wrap"><span class="ic">🔍</span><input type="text" id="customerSearchInput" placeholder="নাম বা ফোন খুঁজুন"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table" id="customersTable">
+            <thead><tr><th>নাম</th><th>ফোন</th><th>ঠিকানা</th><th>মোট অর্ডার</th><th>মোট খরচ</th><th>সর্বশেষ অর্ডার</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== COURIER TAB ===== -->
+    <div class="tab-content" id="tab-courier">
+      <div class="admin-topbar">
+        <div><h1>কুরিয়ার সেটিংস 🚚</h1><div class="sub">Steadfast Courier কানেক্ট করো</div></div>
+      </div>
+      <div class="panel">
+        <div class="courier-card">
+          <div class="ic">🚚</div>
+          <div class="info">
+            <div class="nm">Steadfast Courier</div>
+            <div class="st" id="steadfastStatusTxt"><span class="dot gray"></span>কানেক্ট করা নেই</div>
+          </div>
+        </div>
+        <div class="form-group"><label>API Key</label><input type="text" id="sfApiKey" placeholder="Steadfast API Key পেস্ট করো"></div>
+        <div class="form-group"><label>Secret Key</label><input type="password" id="sfSecretKey" placeholder="Steadfast Secret Key পেস্ট করো"></div>
+        <p style="font-size:12.5px; color:#a98; margin-bottom:16px;">⚠️ এই মুহূর্তে এটি শুধু তথ্য সংরক্ষণের ফর্ম — রিয়েল-টাইম Steadfast API কল এখনো যুক্ত করা হয়নি। API key/secret পেলে পরবর্তী আপডেটে লাইভ অর্ডার পাঠানো চালু করা হবে।</p>
+        <button class="btn btn-primary" id="saveCourierBtn">💾 সংরক্ষণ করো</button>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>কীভাবে Steadfast API Key পাবে?</h3></div>
+        <p style="font-size:13.5px; line-height:1.7; color:#5a3a4a;">
+          ১. <a href="https://steadfast.com.bd" target="_blank" rel="noopener" style="color:var(--pink-deep); font-weight:600;">steadfast.com.bd</a> এ মার্চেন্ট অ্যাকাউন্ট খুলো বা লগইন করো।<br>
+          ২. ড্যাশবোর্ড থেকে Settings → API Access এ যাও।<br>
+          ৩. সেখান থেকে API Key ও Secret Key কপি করে এখানে এসে পেস্ট করো।
+        </p>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS TAB ===== -->
+    <div class="tab-content" id="tab-settings">
+      <div class="admin-topbar">
+        <div><h1>স্টোর সেটিংস ⚙️</h1><div class="sub">দোকানের তথ্য ও পাসওয়ার্ড কাস্টমাইজ করো</div></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>🏬 স্টোর তথ্য</h3></div>
+        <div class="form-row">
+          <div class="form-group"><label>স্টোরের নাম</label><input type="text" id="setStoreName"></div>
+          <div class="form-group"><label>ট্যাগলাইন</label><input type="text" id="setTagline"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>ফোন নম্বর</label><input type="text" id="setPhone"></div>
+          <div class="form-group"><label>ইমেইল</label><input type="text" id="setEmail"></div>
+        </div>
+        <div class="form-group"><label>ঠিকানা</label><input type="text" id="setAddress"></div>
+        <div class="form-row">
+          <div class="form-group"><label>Facebook পেজ লিংক</label><input type="text" id="setFacebook"></div>
+          <div class="form-group"><label>Instagram লিংক</label><input type="text" id="setInstagram"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>ঢাকার ভেতরে ডেলিভারি চার্জ (৳)</label><input type="number" id="setDhakaFee"></div>
+          <div class="form-group"><label>ঢাকার বাইরে ডেলিভারি চার্জ (৳)</label><input type="number" id="setOutsideFee"></div>
+        </div>
+        <button class="btn btn-primary" id="saveSettingsBtn">💾 সংরক্ষণ করো</button>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>🔒 পাসওয়ার্ড পরিবর্তন করো</h3></div>
+        <div class="form-group"><label>নতুন পাসওয়ার্ড</label><input type="password" id="newPassword" placeholder="নতুন পাসওয়ার্ড লিখো"></div>
+        <div class="form-group"><label>নতুন পাসওয়ার্ড আবার লিখো</label><input type="password" id="confirmPassword" placeholder="আবার লিখো"></div>
+        <button class="btn btn-primary" id="changePasswordBtn">🔑 পাসওয়ার্ড বদলাও</button>
+        <div class="login-err" id="passChangeMsg"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><h3>💾 ব্যাকআপ ও ডেটা</h3></div>
+        <p style="font-size:13px; color:#a98; margin-bottom:14px;">এই ওয়েবসাইটের সব ডেটা (প্রোডাক্ট, অর্ডার, কাস্টমার) এই ব্রাউজারে সেভ থাকে। নিয়মিত এক্সপোর্ট করে রাখো যাতে ডেটা হারিয়ে না যায়।</p>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-sm export-btn" id="exportAllOrdersBtn2">📥 অর্ডার এক্সপোর্ট</button>
+          <button class="btn btn-sm export-btn" id="exportAllCustomersBtn2">📥 কাস্টমার এক্সপোর্ট</button>
+          <button class="btn btn-sm btn-outline" id="exportProductsBtn">📥 প্রোডাক্ট এক্সপোর্ট</button>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- Product add/edit modal -->
+<div class="modal-overlay" id="productFormOverlay"><div class="modal wide" id="productFormModal"></div></div>
+
+<!-- Order detail modal -->
+<div class="modal-overlay" id="orderDetailOverlay"><div class="modal wide" id="orderDetailModal"></div></div>
+
+<div class="toast" id="toast"></div>
+
+<script src="db.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
